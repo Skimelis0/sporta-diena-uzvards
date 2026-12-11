@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidējā ātruma kalkulators</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            background-color: #ffffff;
+            padding: 25px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+        }
+        .error {
+            color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Vidējā ātruma aprēķins</h2>
+    
+    <div class="input-group">
+        <label for="distance">Distance, s (metros):</label>
+        <input type="number" id="distance" step="any" min="0" placeholder="Piemēram, 100">
+    </div>
+
+    <div class="input-group">
+        <label for="time">Laiks, t (sekundēs):</label>
+        <input type="number" id="time" step="any" min="0" placeholder="Piemēram, 12.5">
+    </div>
+
+    <button onclick="calculateSpeed()">Aprēķināt ātrumu</button>
+
+    <div class="result" id="output">
+        Rezultāts parādīsies šeit
+    </div>
+</div>
+
+<script>
+    function calculateSpeed() {
+        const s = parseFloat(document.getElementById('distance').value);
+        const t = parseFloat(document.getElementById('time').value);
+        const output = document.getElementById('output');
+
+        // Pārbauda, vai ir ievadīti derīgi skaitļi
+        if (isNaN(s) || isNaN(t)) {
+            output.innerHTML = '<span class="error">Lūdzu, ievadi abus lielumus!</span>';
+            return;
+        }
+
+        // Pārbauda, vai distance nav negatīva un laiks ir lielāks par 0 (dalīšana ar 0 nav atļauta)
+        if (s < 0 || t <= 0) {
+            output.innerHTML = '<span class="error">Distancei jābūt ≥ 0, bet laikam > 0!</span>';
+            return;
+        }
+
+        // Aprēķina vidējo ātrumu v = s / t un noapaļo līdz 2 zīmēm aiz komata
+        const v = (s / t).toFixed(2);
+
+        output.textContent = `Vidējais ātrums: ${v} m/s`;
+    }
+</script>
+
+</body>
+</html>
