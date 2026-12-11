@@ -87,37 +87,15 @@
         <input type="number" id="time" step="any" min="0" placeholder="Piemēram, 12.5">
     </div>
 
-    <button onclick="calculateSpeed()">Aprēķināt ātrumu</button>
+    <button id="calcBtn">Aprēķināt ātrumu</button>
 
     <div class="result" id="output">
         Rezultāts parādīsies šeit
     </div>
 </div>
 
-<script>
-    function calculateSpeed() {
-        const s = parseFloat(document.getElementById('distance').value);
-        const t = parseFloat(document.getElementById('time').value);
-        const output = document.getElementById('output');
-
-        // Pārbauda, vai ir ievadīti derīgi skaitļi
-        if (isNaN(s) || isNaN(t)) {
-            output.innerHTML = '<span class="error">Lūdzu, ievadi abus lielumus!</span>';
-            return;
-        }
-
-        // Pārbauda, vai distance nav negatīva un laiks ir lielāks par 0 (dalīšana ar 0 nav atļauta)
-        if (s < 0 || t <= 0) {
-            output.innerHTML = '<span class="error">Distancei jābūt ≥ 0, bet laikam > 0!</span>';
-            return;
-        }
-
-        // Aprēķina vidējo ātrumu v = s / t un noapaļo līdz 2 zīmēm aiz komata
-        const v = (s / t).toFixed(2);
-
-        output.textContent = `Vidējais ātrums: ${v} m/s`;
-    }
-</script>
+<!-- Pievienots atsevišķais JavaScript fails -->
+<script src="script.js"></script>
 
 </body>
 </html>
